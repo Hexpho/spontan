@@ -1,0 +1,148 @@
+.dream-book {
+  position: relative;
+  width: 60px;
+  height: 300px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  perspective: 1000px;
+}
+
+.dream-book {
+  animation: bookAppear 0.6s ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes bookAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotateY(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateY(0deg);
+  }
+}
+
+.dream-book:hover {
+  transform: translateY(-15px) scale(1.08) rotateY(-5deg);
+  filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.5));
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dream-book:active {
+  transform: translateY(-12px) scale(1.05) rotateY(-3deg);
+}
+
+.book-spine {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(90deg, 
+      rgba(0,0,0,0.1) 0%, 
+      rgba(0,0,0,0.05) 50%, 
+      rgba(0,0,0,0.1) 100%),
+    radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 70%),
+    inherit;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0.5rem;
+  box-shadow: 
+    inset -8px 0 15px rgba(0, 0, 0, 0.3),
+    inset 8px 0 15px rgba(0, 0, 0, 0.2),
+    0 4px 20px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(0, 0, 0, 0.2);
+  border-left: 3px solid rgba(0, 0, 0, 0.4);
+  border-right: 3px solid rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.book-spine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+  pointer-events: none;
+}
+
+.book-spine::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0,0,0,0.2) 20%,
+    rgba(0,0,0,0.2) 80%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.spine-title {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2C1810;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: rotate(180deg);
+  line-height: 1.4;
+  text-shadow: 
+    1px 1px 2px rgba(255, 255, 255, 0.3),
+    -1px -1px 2px rgba(0, 0, 0, 0.2);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+.spine-date {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.65rem;
+  color: #4A3A2A;
+  transform: rotate(180deg);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-style: italic;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.book-cover {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dream-book:hover .book-cover {
+  opacity: 0.1;
+}

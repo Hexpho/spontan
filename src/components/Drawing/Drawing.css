@@ -1,0 +1,215 @@
+.drawing-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+.drawing-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+}
+
+.tool-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tool-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.tool-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tool-btn {
+  padding: 0.5rem 1rem;
+  border: 2px solid rgba(200, 168, 232, 0.3);
+  border-radius: 8px;
+  background: white;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.tool-btn:hover {
+  border-color: var(--color-purple);
+  background: rgba(200, 168, 232, 0.1);
+}
+
+.tool-btn.active {
+  background: linear-gradient(135deg, var(--color-purple), var(--color-blue));
+  color: white;
+  border-color: var(--color-purple);
+}
+
+.brush-size-slider {
+  width: 150px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(200, 168, 232, 0.3);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.brush-size-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-purple);
+  cursor: pointer;
+}
+
+.brush-size-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-purple);
+  cursor: pointer;
+  border: none;
+}
+
+.color-picker {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+  border-color: var(--color-text);
+}
+
+.color-swatch.selected {
+  border: 3px solid var(--color-text);
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--color-purple);
+}
+
+.color-input {
+  width: 50px;
+  height: 40px;
+  border: 2px solid rgba(200, 168, 232, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-input::-webkit-color-swatch {
+  border: none;
+  border-radius: 6px;
+}
+
+.canvas-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  min-height: 400px;
+}
+
+.paper-wrapper {
+  background: 
+    linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px),
+    linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  background-color: #faf8f3;
+  padding: 30px;
+  box-shadow: 
+    0 0 0 1px rgba(0,0,0,0.05),
+    0 2px 8px rgba(0,0,0,0.1),
+    inset 0 0 50px rgba(0,0,0,0.02);
+  position: relative;
+}
+
+.paper-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 60px;
+  width: 2px;
+  height: 100%;
+  background: rgba(255, 0, 0, 0.1);
+  opacity: 0.3;
+}
+
+.drawing-canvas {
+  border: none;
+  border-radius: 0;
+  background: #fefefe;
+  cursor: crosshair;
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    inset 0 0 20px rgba(0, 0, 0, 0.02);
+  touch-action: none;
+  position: relative;
+}
+
+.paper-canvas {
+  background: 
+    linear-gradient(90deg, rgba(0,0,0,0.015) 1px, transparent 1px),
+    linear-gradient(rgba(0,0,0,0.015) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-color: #fefefe;
+  box-shadow: 
+    0 0 0 1px rgba(0,0,0,0.03),
+    0 2px 4px rgba(0,0,0,0.08);
+}
+
+.action-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.clear-btn {
+  background: rgba(247, 168, 168, 0.8);
+  color: white;
+}
+
+.save-btn {
+  background: linear-gradient(135deg, var(--color-purple), var(--color-blue));
+  color: white;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
